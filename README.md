@@ -83,7 +83,7 @@ An authoritative empty result is HTTP 200 with only `EOSE`. The gateway does not
 
 Install from the exact tag of a published [GitHub release](https://github.com/nostrmash/nostr-read-gateway/releases) and run
 `pnpm install --frozen-lockfile` and `pnpm validate` before deploying.
- The script name is `nostrmash-nostr-read-gateway`. Confirm it is free in your Cloudflare account before the first deploy. Do not reuse `smartflowsocial-primal-cache-worker`.
+The script name is `nostrmash-nostr-read-gateway`. Confirm it is free in your Cloudflare account before the first deploy. Do not reuse `smartflowsocial-primal-cache-worker`.
 
 ```bash
 pnpm exec wrangler deploy
