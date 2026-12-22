@@ -79,13 +79,20 @@ An authoritative empty result is HTTP 200 with only `EOSE`. The gateway does not
 
 `GET /health/deep` is a bounded functional probe. In production it requires `HEALTH_PROBE_TOKEN` as `Authorization: Bearer` before any upstream connection. Development and test allow it only when that token is unset. The token is a Worker secret, not the query API token. The probe picks `net_stats` for a socket upstream and a supported profile or event read for a NostrMash HTTP upstream. An empty result means the upstream completed the request. It does not mean the upstream has indexed data. Set `HEALTH_PROBE_PUBKEY` or `HEALTH_PROBE_EVENT_ID` when you want a known fixture. The rate limit and result cache are per isolate, not global.
 
-## Deploy
+## Deploy a standalone installation
 
-CI does not deploy. The script name is `nostrmash-nostr-read-gateway`. Confirm it is free in your Cloudflare account before the first deploy. Do not reuse `smartflowsocial-primal-cache-worker`.
+Install from the exact tag of a published [GitHub release](https://github.com/nostrmash/nostr-read-gateway/releases) and run
+`pnpm install --frozen-lockfile` and `pnpm validate` before deploying.
+The script name is `nostrmash-nostr-read-gateway`. Confirm it is free in your Cloudflare account before the first deploy. Do not reuse `smartflowsocial-primal-cache-worker`.
 
 ```bash
 pnpm exec wrangler deploy
 ```
+
+Record the source tag, commit and Worker version. Verify with a representative
+read-only request or isolated relay fixture for your installation. If recovery
+is needed, restore the previous qualified Worker version in Cloudflare and repeat
+the same check. Keep bindings and data in place.
 
 Set `UPSTREAMS` as a var for that environment. If you set `READ_GATEWAY_TOKEN`, clients must send `Authorization: Bearer <token>`. `REQUIRE_AUTH=true` without a token fails closed.
 
